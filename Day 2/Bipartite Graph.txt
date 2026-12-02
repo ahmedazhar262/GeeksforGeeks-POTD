@@ -1,0 +1,43 @@
+class Solution {
+    public boolean isBipartite(ArrayList<ArrayList<Integer>> adj) {
+        // code here
+        int V = adj.size();
+
+               // -1 means not colored
+               int[] color = new int[V];
+               Arrays.fill(color, -1);
+
+               for (int i = 0; i < V; i++) {
+
+                   // Start a new disconnected component
+                   if (color[i] == -1) {
+
+                       Queue<Integer> q = new LinkedList<>();
+
+                       color[i] = 0;
+                       q.add(i);
+
+                       while (!q.isEmpty()) {
+
+                           int node = q.poll();
+
+                           for (int next : adj.get(node)) {
+
+                               // If not colored, give opposite color
+                               if (color[next] == -1) {
+                                   color[next] = 1 - color[node];
+                                   q.add(next);
+                               }
+
+                               // Same color on both connected vertices
+                               else if (color[next] == color[node]) {
+                                   return false;
+                               }
+                           }
+                       }
+                   }
+               }
+
+               return true;
+    }
+}
