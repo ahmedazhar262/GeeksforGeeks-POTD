@@ -1,0 +1,49 @@
+class Solution {
+    public boolean graphColoring(ArrayList<ArrayList<Integer>> adj, int m) {
+        // code here
+        int V = adj.size();
+
+               int[] color = new int[V];
+
+               return solve(0, adj, m, color);
+           }
+
+           private boolean solve(int vertex, ArrayList<ArrayList<Integer>> adj,
+                                 int m, int[] color) {
+
+               // All vertices are colored
+               if (vertex == adj.size()) {
+                   return true;
+               }
+
+               // Try every color
+               for (int c = 1; c <= m; c++) {
+
+                   // Check whether this color is safe
+                   boolean safe = true;
+
+                   for (int neighbor : adj.get(vertex)) {
+                       if (color[neighbor] == c) {
+                           safe = false;
+                           break;
+                       }
+                   }
+
+                   // If safe, assign the color
+                   if (safe) {
+                       color[vertex] = c;
+
+                       // Color the next vertex
+                       if (solve(vertex + 1, adj, m, color)) {
+                           return true;
+                       }
+
+                       // Backtrack
+                       color[vertex] = 0;
+                   }
+               }
+
+               // No color worked for this vertex
+               return false;
+    }
+}
