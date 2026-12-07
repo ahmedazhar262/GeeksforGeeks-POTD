@@ -1,0 +1,42 @@
+class Solution {
+    public ArrayList<ArrayList<Integer>> findAncestors(
+        ArrayList<ArrayList<Integer>> adj) {
+        // Code here
+       int n = adj.size();
+
+        ArrayList<ArrayList<Integer>> result = new ArrayList<>();
+
+        for (int i = 0; i < n; i++) {
+            result.add(new ArrayList<>());
+        }
+
+        for (int i = 0; i < n; i++) {
+
+            boolean[] visited = new boolean[n];
+
+            dfs(i, i, adj, visited, result);
+        }
+
+        for (int i = 0; i < n; i++) {
+            Collections.sort(result.get(i));
+        }
+
+        return result;
+    }
+    public void dfs(int source, int node,
+                    ArrayList<ArrayList<Integer>> adj,
+                    boolean[] visited,
+                    ArrayList<ArrayList<Integer>> result) {
+
+        visited[node] = true;
+
+        for (int next : adj.get(node)) {
+
+            if (!visited[next]) {
+                result.get(next).add(source);
+
+                dfs(source, next, adj, visited, result);
+            }
+        }
+    }
+}
