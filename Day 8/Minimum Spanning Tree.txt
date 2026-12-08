@@ -1,0 +1,44 @@
+class Solution {
+    public int primMST(ArrayList<ArrayList<ArrayList<Integer>>> adj) {
+        // code here
+        int n = adj.size();
+
+               boolean[] visited = new boolean[n];
+
+               PriorityQueue<int[]> pq = new PriorityQueue<>(
+                   (a, b) -> a[1] - b[1]
+               );
+
+               pq.add(new int[]{0, 0});
+
+               int sum = 0;
+
+               while (!pq.isEmpty()) {
+
+                   int[] current = pq.poll();
+
+                   int node = current[0];
+                   int weight = current[1];
+
+                   if (visited[node]) {
+                       continue;
+                   }
+
+                   visited[node] = true;
+
+                   sum += weight;
+
+                   for (ArrayList<Integer> edge : adj.get(node)) {
+
+                       int adjNode = edge.get(0);
+                       int adjWeight = edge.get(1);
+
+                       if (!visited[adjNode]) {
+                           pq.add(new int[]{adjNode, adjWeight});
+                       }
+                   }
+               }
+
+     return sum;
+    }
+}
