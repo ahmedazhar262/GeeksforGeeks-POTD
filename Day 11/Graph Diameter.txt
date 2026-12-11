@@ -1,0 +1,55 @@
+class Solution {
+    public int diameter(ArrayList<ArrayList<Integer>> adj) {
+        // Code here
+        int n = adj.size();
+
+        // First BFS from vertex 0
+        int[] dist = new int[n];
+        Arrays.fill(dist, -1);
+
+        Queue<Integer> q = new LinkedList<>();
+        q.add(0);
+        dist[0] = 0;
+
+        int farthest = 0;
+
+        while (!q.isEmpty()) {
+            int node = q.poll();
+
+            if (dist[node] > dist[farthest]) {
+                farthest = node;
+            }
+
+            for (int neighbor : adj.get(node)) {
+                if (dist[neighbor] == -1) {
+                    dist[neighbor] = dist[node] + 1;
+                    q.add(neighbor);
+                }
+            }
+        }
+
+        // Second BFS from the farthest vertex
+        Arrays.fill(dist, -1);
+        q.clear();
+
+        q.add(farthest);
+        dist[farthest] = 0;
+
+        int diameter = 0;
+
+        while (!q.isEmpty()) {
+            int node = q.poll();
+
+            diameter = Math.max(diameter, dist[node]);
+
+            for (int neighbor : adj.get(node)) {
+                if (dist[neighbor] == -1) {
+                    dist[neighbor] = dist[node] + 1;
+                    q.add(neighbor);
+                }
+            }
+        }
+
+        return diameter;
+    }
+}
